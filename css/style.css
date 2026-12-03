@@ -1,0 +1,418 @@
+/* =========================================================
+   PEAGE CARBON X1 – style.css
+   Índice: 1 Fontes | 2 Variáveis | 3 Base | 4 Palco do produto
+   5 Botões | 6 Cabeçalho | 7 Hero | 8 Benefícios | 9 Filme 1
+   10 Tecnologia | 11 Cores | 12 Galeria | 13 Performance
+   14 Filme 2 | 15 Sobre | 16 Instagram | 17 Preços | 18 Final e rodapé
+   19 Extras | 20 Responsivo | 21 Movimento reduzido
+
+   LINGUAGEM VISUAL (regras usadas em todo o projeto)
+   - Quinas retas (raio 0): botões, selos e linhas. Passam precisão e engenharia.
+   - Raio pequeno (--raio-foto): fotos, vídeos, miniaturas e janela. Dá acabamento.
+   - Redondo (50%): amostras de cor e marcadores pequenos (pontos da tecnologia,
+     bolinhas de material, avatar e destaques do perfil).
+   - Sem moldura em cartões. Separação por divisórias finas e diferença de tom.
+   - Sombra só onde há profundidade real: chão do tênis, vídeos e celular.
+   ========================================================= */
+
+/* ---------- 1. FONTES (arquivos em assets/fontes) ---------- */
+@font-face { font-family: "Anton"; src: url("../assets/fontes/Anton-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../assets/fontes/Inter-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../assets/fontes/Inter-SemiBold.woff") format("woff"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../assets/fontes/Inter-Bold.woff") format("woff"); font-weight: 700; font-display: swap; }
+
+/* ---------- 2. VARIÁVEIS (o JavaScript troca as cores desta lista) ---------- */
+:root {
+  --cor-principal: #c8ff00;
+  --cor-secundaria: #a4d600;
+  --cor-fundo: #0f1012;
+  --cor-fundo-2: #18191c;
+  --cor-claro: #ecedec;          /* fundo das seções claras (muda com a versão) */
+  --cor-texto: #ffffff;
+  --cor-botao-texto: #101010;
+  --cor-faixa: #c8ff00;          /* faixa atrás do celular do Instagram: precisa aparecer sobre --cor-claro */
+
+  --cor-texto-suave: #b4b7be;
+  --cor-claro-texto: #16171a;
+  --cor-claro-suave: #3f424a;
+  --linha-fina: rgba(255, 255, 255, .14);
+
+  --fonte-titulo: "Anton", "Arial Black", Impact, sans-serif;
+  --fonte-texto: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --raio-foto: 6px;
+  --tempo-cor: 0.5s;
+  --tempo-troca: 0.55s;
+  --altura-cabecalho: 72px;
+  --corte: 3vw;                  /* tamanho do corte diagonal das seções */
+}
+
+/* ---------- 3. BASE ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--altura-cabecalho); }
+body {
+  font-family: var(--fonte-texto); line-height: 1.6; color: var(--cor-texto);
+  background: var(--cor-fundo); overflow-x: hidden;
+  transition: background-color var(--tempo-cor), color var(--tempo-cor);
+}
+img, video { display: block; max-width: 100%; height: auto; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+.container { width: min(1180px, 100% - 3rem); margin-inline: auto; }
+
+:focus-visible { outline: 3px solid var(--cor-principal); outline-offset: 3px; }
+.secao-clara :focus-visible { outline-color: var(--cor-claro-texto); }
+
+.pular-conteudo { position: absolute; left: 1rem; top: -4rem; z-index: 200; padding: .6rem 1rem; background: var(--cor-principal); color: var(--cor-botao-texto); font-weight: 700; }
+.pular-conteudo:focus { top: 1rem; }
+
+/* Títulos esportivos: Anton em caixa alta e inclinada */
+.titulo, .titulo-gigante, .titulo-medio {
+  font-family: var(--fonte-titulo); font-weight: 400; font-style: italic;
+  text-transform: uppercase; line-height: 1.12; letter-spacing: .01em; text-wrap: balance;
+}
+.titulo { font-size: clamp(2.5rem, 6vw, 4.6rem); }
+.titulo-medio { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
+.titulo-gigante { font-size: clamp(3.4rem, 10.5vw, 8rem); line-height: 1.02; }
+
+.secao { position: relative; padding: 6rem 0; }
+.secao-escura { background: var(--cor-fundo); }
+.secao-escura, .secao-video { padding-block: calc(var(--corte) + 4.5rem); }
+.secao-clara {
+  background: var(--cor-claro); color: var(--cor-claro-texto); z-index: 1;
+  padding-block: calc(var(--corte) + 5rem); margin-block: calc(var(--corte) * -1);
+  clip-path: polygon(0 var(--corte), 100% 0, 100% calc(100% - var(--corte)), 0 100%);
+  transition: background-color var(--tempo-cor), color var(--tempo-cor);
+}
+.cabecalho-secao { max-width: 780px; margin-bottom: 3rem; }
+.cabecalho-secao p { max-width: 620px; margin-top: 1rem; color: var(--cor-texto-suave); font-size: 1.05rem; }
+.secao-clara .cabecalho-secao p, .secao-clara .nota { color: var(--cor-claro-suave); }
+.nota { margin-top: 1.5rem; font-size: .85rem; color: var(--cor-texto-suave); }
+
+/* Elementos temáticos mudam de cor suavemente */
+.botao, .selo-lancamento, .selo-black, .beneficios, .beneficios svg, .ponto, .tec-linhas line, .tec-lista li,
+.cores-linha, .amostra, .galeria-miniaturas button, .hero::before, .hero::after, .voltar-topo, .galeria-seta,
+.final::after, .cores-marca, .preco-por::after, .modalidades li {
+  transition: background-color var(--tempo-cor), border-color var(--tempo-cor), color var(--tempo-cor),
+    stroke var(--tempo-cor), -webkit-text-stroke-color var(--tempo-cor), box-shadow var(--tempo-cor), opacity .3s, transform .3s;
+}
+
+/* ---------- 4. PALCO DO PRODUTO (troca animada de tênis) ----------
+   O palco tem proporção fixa, por isso a altura nunca muda na troca.
+   JavaScript cria uma <img class="camada"> nova: ela entra (opacity + deslocamento + escala)
+   enquanto a antiga sai. Nada de caixa: as fotos têm fundo transparente. */
+.palco { position: relative; aspect-ratio: 16 / 9; --forca-sombra: .55; }
+.palco::before {                 /* sombra suave no chão, abaixo do tênis */
+  content: ""; position: absolute; left: 24%; width: 66%; top: 89%; height: 7%;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,var(--forca-sombra)) 0, transparent 70%); filter: blur(7px);
+}
+.camada {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  transition: opacity var(--tempo-troca) ease, transform var(--tempo-troca) cubic-bezier(.2, .7, .2, 1);
+  will-change: opacity, transform;
+}
+.camada.entrando { opacity: 0; transform: translateX(5%) scale(.96); }
+.camada.saindo { opacity: 0; transform: translateX(-5%) scale(.96); }
+.secao-clara .palco { --forca-sombra: .28; }
+
+/* Texto que muda com um pequeno fade (nome da versão etc.) */
+.troca-texto { transition: opacity .2s; }
+.troca-texto.apagando { opacity: 0; }
+
+/* ---------- 5. BOTÕES ---------- */
+.botao {
+  display: inline-block; padding: .9rem 1.9rem; border: 2px solid transparent;
+  font-family: var(--fonte-titulo); font-style: italic; font-size: 1.05rem; letter-spacing: .06em;
+  text-transform: uppercase; text-decoration: none; cursor: pointer; transform: skewX(-12deg);
+}
+.botao-destaque { background: var(--cor-principal); color: var(--cor-botao-texto); }
+.botao-destaque:hover { background: var(--cor-secundaria); transform: skewX(-12deg) translateY(-2px); }
+.botao-contorno { border-color: var(--cor-texto); color: var(--cor-texto); }
+.botao-contorno:hover { border-color: var(--cor-principal); color: var(--cor-principal); transform: skewX(-12deg) translateY(-2px); }
+.botao-icone { display: inline-flex; align-items: center; gap: .7rem; }
+.botao-icone svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 2; }
+.botao-icone circle:last-child { fill: currentColor; stroke: none; }
+
+/* ---------- 6. CABEÇALHO ---------- */
+.cabecalho { position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--altura-cabecalho); transition: background-color .3s, box-shadow .3s; }
+.cabecalho.rolou { background: color-mix(in srgb, var(--cor-fundo) 94%, #000); box-shadow: 0 1px 0 var(--linha-fina); }
+.cabecalho-miolo { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.logo img { width: 150px; height: auto; }
+.menu { display: flex; align-items: center; gap: 2rem; }
+.menu ul { display: flex; gap: 1.6rem; }
+.menu ul a { text-decoration: none; font-size: .88rem; font-weight: 600; color: var(--cor-texto-suave); padding: .3rem 0; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+.menu ul a:hover, .menu ul a[aria-current="true"] { color: var(--cor-texto); border-bottom-color: var(--cor-principal); }
+.menu .botao { padding: .55rem 1.2rem; font-size: .9rem; }
+.botao-menu { display: none; width: 44px; height: 44px; background: none; border: 0; cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 6px; }
+.botao-menu span { width: 26px; height: 3px; background: var(--cor-texto); transition: transform .3s, opacity .3s; }
+.botao-menu[aria-expanded="true"] span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+.botao-menu[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.botao-menu[aria-expanded="true"] span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+/* ---------- 7. HERO ---------- */
+.hero { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; background: var(--cor-fundo); padding: calc(var(--altura-cabecalho) + 2rem) 0 calc(var(--corte) + 3rem); transition: background-color var(--tempo-cor); }
+.hero::before {                  /* faixa diagonal atrás do tênis, na cor do tema */
+  content: ""; position: absolute; top: 0; bottom: 0; right: 9%; width: 28%;
+  background: color-mix(in srgb, var(--cor-principal) 15%, transparent); transform: skewX(-22deg);
+}
+.hero::after {                   /* brilho discreto atrás do produto */
+  content: ""; position: absolute; right: -5%; top: 18%; width: 62%; aspect-ratio: 1.6;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--cor-principal) 13%, transparent), transparent 66%);
+}
+.hero-grade { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; gap: 1rem; }
+.selo-lancamento { display: inline-block; padding: .2rem 1rem; background: var(--cor-principal); color: var(--cor-botao-texto); font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; transform: skewX(-12deg); }
+.hero-produto { margin: 1.3rem 0 2.0rem; font-weight: 600; font-size: .9rem; letter-spacing: .32em; color: var(--cor-texto-suave); }
+.hero-descricao { max-width: 440px; margin: 1.4rem 0 2rem; color: var(--cor-texto-suave); font-size: 1.05rem; }
+.hero-botoes { display: flex; flex-wrap: wrap; gap: 1rem; }
+.hero-cores { margin-top: 2.2rem; }
+.hero-cores-rotulo { font-size: .9rem; color: var(--cor-texto-suave); margin-bottom: .8rem; }
+.hero-cores-rotulo strong { color: var(--cor-texto); }
+.palco-hero { margin-right: -7vw; }
+.palco-hero:hover .camada:not(.entrando):not(.saindo) { transform: translateY(-6px) rotate(-.8deg); }
+
+/* Amostras de cor (círculos): cor do tênis por dentro e cor de destaque no contorno */
+.seletor-amostras { display: flex; flex-wrap: wrap; gap: .9rem; }
+.amostra { width: 34px; height: 34px; border-radius: 50%; cursor: pointer; padding: 0; background: var(--tenis, #333); border: 3px solid var(--detalhe, #fff); }
+.amostra:hover { transform: scale(1.12); }
+.amostra[aria-pressed="true"],
+.cores-linha[aria-pressed="true"] .amostra { box-shadow: 0 0 0 3px var(--cor-fundo), 0 0 0 5px var(--cor-texto); transform: scale(1.1); }
+.secao-clara .amostra[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--cor-claro), 0 0 0 5px var(--cor-claro-texto); }
+
+/* ---------- 8. BENEFÍCIOS ---------- */
+.beneficios { position: relative; z-index: 2; background: var(--cor-principal); color: var(--cor-botao-texto); padding: 1.5rem 0; }
+.beneficios-lista { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+.beneficios li { display: flex; align-items: center; gap: .8rem; font-family: var(--fonte-titulo); font-style: italic; font-size: 1.02rem; letter-spacing: .04em; text-transform: uppercase; line-height: 1.15; }
+.beneficios svg { flex: none; width: 38px; height: 38px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- 9. FILME 1 (título em cima, vídeo largo, legenda embaixo) ---------- */
+.secao-video { background: #08090b; margin-top: calc(var(--corte) * -1); padding-top: calc(var(--corte) + 5rem); }
+.video-cabecalho { display: flex; justify-content: space-between; align-items: end; gap: 2rem 4rem; margin-bottom: 2rem; }
+.video-cabecalho p { max-width: 360px; color: var(--cor-texto-suave); }
+.video-largo { border-radius: var(--raio-foto); overflow: hidden; background: #000; box-shadow: 0 30px 70px rgba(0,0,0,.55); }
+.video-largo video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.video-legenda { margin-top: .9rem; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--cor-texto-suave); }
+
+/* ---------- 10. TECNOLOGIA ---------- */
+.palco-tecnologia { max-width: 980px; margin: 0 auto 3rem; }
+.tec-linhas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.tec-linhas line { stroke: var(--cor-claro-texto); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.ponto {
+  position: absolute; z-index: 3; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; border-radius: 50%;
+  background: var(--cor-principal); color: var(--cor-botao-texto); border: 2px solid var(--cor-claro-texto); font: 700 .75rem var(--fonte-texto); cursor: pointer;
+}
+.ponto.ativo, .ponto:hover { transform: scale(1.3); box-shadow: 0 0 0 6px color-mix(in srgb, var(--cor-claro-texto) 20%, transparent); }
+.tec-rotulo { position: absolute; z-index: 3; transform: translate(-50%, -50%); padding: .1rem .2rem .1rem .7rem; white-space: nowrap; border-left: 3px solid var(--cor-claro-texto); color: var(--cor-claro-texto); font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; background: var(--cor-claro); }
+.tec-lista { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem 2.5rem; counter-reset: item; }
+.tec-lista li { padding-top: 1rem; border-top: 1px solid rgba(22, 23, 26, .25); counter-increment: item; }
+.tec-lista li.ativo { border-top-color: var(--cor-claro-texto); border-top-width: 3px; padding-top: calc(1rem - 2px); }
+.tec-lista h3 { font-size: 1.02rem; margin-bottom: .3rem; }
+.tec-lista h3::before { content: counter(item) ". "; }
+.tec-lista p { color: var(--cor-claro-suave); font-size: .95rem; }
+
+/* ---------- 11. CORES ---------- */
+.secao-cores { overflow: hidden; }
+.cores-layout { display: grid; grid-template-columns: 1.55fr 1fr; gap: 3rem; align-items: center; }
+.cores-vitrine { position: relative; }
+.cores-marca {                   /* nome da versão em letras enormes, só contorno, atrás do tênis */
+  position: absolute; left: -2%; top: -4%; z-index: 0; max-width: 100%; white-space: nowrap; overflow: hidden;
+  font-family: var(--fonte-titulo); font-style: italic; text-transform: uppercase; font-size: clamp(4rem, 11vw, 9rem); line-height: 1;
+  color: transparent; -webkit-text-stroke: 2px color-mix(in srgb, var(--cor-principal) 38%, transparent); pointer-events: none;
+}
+.palco-cores { z-index: 1; }
+.cores-texto { position: relative; z-index: 1; margin-top: .5rem; }
+.cores-texto p { margin-top: .5rem; color: var(--cor-texto-suave); }
+.materiais { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem 2rem; margin-top: 1.4rem; max-width: 520px; }
+.materiais li { display: flex; align-items: center; gap: .7rem; font-size: .88rem; color: var(--cor-texto-suave); }
+.materiais li::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--material); box-shadow: 0 0 0 1px rgba(255,255,255,.3); }
+.materiais strong { display: block; color: var(--cor-texto); font-size: .86rem; }
+.cores-lista { display: grid; }
+.cores-linha {
+  display: flex; align-items: center; gap: 1.1rem; width: 100%; padding: .8rem 1rem .8rem 1.2rem; text-align: left; cursor: pointer;
+  background: none; color: var(--cor-texto); border: 0; border-bottom: 1px solid var(--linha-fina); border-left: 4px solid transparent; font: inherit;
+}
+.cores-linha img { width: 108px; flex: none; }
+.cores-linha div span { display: block; font-family: var(--fonte-titulo); font-style: italic; text-transform: uppercase; font-size: 1.35rem; letter-spacing: .03em; line-height: 1.1; }
+.cores-linha small { color: var(--cor-texto-suave); font-size: .85rem; }
+.cores-linha:hover { background: color-mix(in srgb, var(--cor-texto) 5%, transparent); }
+.cores-linha[aria-pressed="true"] { border-left-color: var(--cor-principal); background: color-mix(in srgb, var(--cor-principal) 11%, transparent); }
+.cores-linha .amostra { width: 20px; height: 20px; margin-left: auto; flex: none; border-width: 3px; }
+
+/* ---------- 12. GALERIA ---------- */
+.galeria { max-width: 980px; margin: 0 auto; }
+.galeria-palco { position: relative; display: flex; background: #0c0d0f; border-radius: var(--raio-foto); overflow: hidden; box-shadow: 0 24px 50px rgba(0,0,0,.28); }
+.galeria-abrir { flex: 1; display: block; background: none; border: 0; padding: 0; cursor: zoom-in; }
+.palco-galeria { display: block; position: relative; aspect-ratio: 16 / 9; }
+.palco-galeria::before { display: none; }
+.galeria-seta { position: absolute; top: 50%; z-index: 3; width: 46px; height: 46px; margin-top: -23px; border: 0; cursor: pointer; background: var(--cor-principal); color: var(--cor-botao-texto); font-size: 2rem; line-height: 1; }
+.galeria-seta:hover { background: var(--cor-secundaria); }
+.anterior { left: 0; } .proximo { right: 0; }
+.galeria-legenda { margin: 1rem 0; text-align: center; font-weight: 600; min-height: 1.6em; }
+.galeria-miniaturas { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
+.galeria-miniaturas button { width: 96px; padding: 0 0 .35rem; background: none; border: 0; border-bottom: 3px solid transparent; cursor: pointer; opacity: .6; }
+.galeria-miniaturas button:hover { opacity: 1; }
+.galeria-miniaturas button[aria-current="true"] { border-bottom-color: var(--cor-claro-texto); opacity: 1; }
+.galeria-miniaturas img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--raio-foto); }
+.galeria.uma-foto .galeria-seta, .galeria.uma-foto .galeria-miniaturas { display: none; }
+
+.modal { margin: auto; max-width: min(1200px, 95vw); max-height: 95vh; padding: 0; border: 0; background: #08090b; color: #fff; overflow: auto; border-radius: var(--raio-foto); }
+.modal::backdrop { background: rgba(0,0,0,.88); }
+.modal img { width: 100%; max-height: 82vh; object-fit: contain; }
+.modal p { padding: .8rem 1.2rem; text-align: center; color: var(--cor-texto-suave); }
+.modal-fechar { position: absolute; top: .6rem; right: .6rem; width: 44px; height: 44px; border: 0; font-size: 2rem; line-height: 1; cursor: pointer; background: var(--cor-principal); color: var(--cor-botao-texto); }
+
+/* ---------- 13. PERFORMANCE ---------- */
+.performance-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.foto-campanha { position: relative; overflow: hidden; border-radius: var(--raio-foto); background: #1a1b1e; }
+.foto-grande { grid-column: 1 / -1; }
+.foto-campanha img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .8s ease; }
+.foto-campanha:hover img { transform: scale(1.03); }
+.foto-campanha figcaption {   /* gradiente só atrás do texto, para garantir a leitura */
+  position: absolute; inset: auto 0 0 0; padding: 3.5rem 1.5rem 1.2rem; background: linear-gradient(transparent, rgba(0,0,0,.72));
+  font-family: var(--fonte-titulo); font-style: italic; text-transform: uppercase; letter-spacing: .03em; font-size: clamp(1.4rem, 3vw, 2.2rem); color: #fff;
+}
+.modalidades { display: flex; flex-wrap: wrap; gap: .6rem 0; margin-top: 3rem; border-top: 1px solid var(--linha-fina); padding-top: 1.6rem; }
+.modalidades li { padding: 0 1.6rem; font-family: var(--fonte-titulo); font-style: italic; text-transform: uppercase; font-size: clamp(1.1rem, 2.4vw, 1.6rem); letter-spacing: .04em; border-left: 3px solid var(--cor-principal); margin-right: .6rem; }
+.modalidades li:first-child { padding-left: 1.2rem; }
+
+/* ---------- 14. FILME 2 (tela cheia, com capa de texto) ---------- */
+.cinema-moldura {
+    position: relative;
+    width: min(100%, calc(100vh * 16 / 9));
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+}
+
+.cinema-moldura video {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    object-fit: contain;
+}
+.cinema-capa { position: absolute; inset: 0 0 56px 0; display: flex; align-items: center; background: linear-gradient(90deg, rgba(0,0,0,.82) 18%, transparent 75%); pointer-events: none; transition: opacity .5s; }
+.cinema-capa .container { width: min(1180px, 100% - 3rem); }
+.cinema-capa .titulo-gigante { max-width: 8ch; margin-bottom: 1rem; font-size: clamp(2.8rem, 8vw, 6.4rem); }
+.cinema-texto { max-width: 400px; margin-bottom: 1.6rem; color: var(--cor-texto-suave); font-size: 1.05rem; }
+.cinema-capa .botao { pointer-events: auto; }
+.cinema-moldura.iniciado .cinema-capa { opacity: 0; visibility: hidden; }
+
+/* ---------- 15. SOBRE ---------- */
+.secao-sobre { padding-block: calc(var(--corte) + 5rem); }
+.sobre-grade { display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem; align-items: center; }
+.sobre-simbolo { width: min(280px, 70%); }
+.sobre-texto { margin-top: 1.5rem; max-width: 560px; font-size: 1.15rem; color: var(--cor-texto-suave); }
+
+/* ---------- 16. INSTAGRAM ---------- */
+.secao-instagram { overflow: hidden; }
+.insta-palavra {                 /* palavra gigante em contorno atrás do celular */
+  position: absolute; right: -2%; top: 50%; transform: translateY(-50%); font-family: var(--fonte-titulo); font-style: italic; font-size: clamp(10rem, 30vw, 26rem); line-height: 1;
+  color: transparent; -webkit-text-stroke: 2px rgba(22, 23, 26, .14); pointer-events: none; user-select: none;
+}
+.insta-grade { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; grid-template-areas: "texto fone" "botao fone"; align-items: center; column-gap: 4rem; row-gap: 2rem; }
+.insta-texto { grid-area: texto; align-self: end; }
+.insta-texto p:last-child { margin-top: 1.2rem; max-width: 480px; color: var(--cor-claro-suave); font-size: 1.1rem; }
+.insta-usuario { margin-bottom: .8rem; font-weight: 700; letter-spacing: .14em; }
+.insta-botao { grid-area: botao; align-self: start; }
+.insta-botao .botao-destaque { box-shadow: 0 0 0 0 transparent; }
+.telefone-area {
+    grid-area: fone;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.imagem-instagram {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: min(520px, 100%);
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 35px 45px rgba(0, 0, 0, .35));
+}
+
+/* ---------- 17. PREÇOS ---------- */
+.preco-grade { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; }
+.selo-black { display: inline-block; margin-bottom: 1rem; padding: .25rem 1.1rem; background: var(--cor-principal); color: var(--cor-botao-texto); font-family: var(--fonte-titulo); font-style: italic; text-transform: uppercase; letter-spacing: .08em; transform: skewX(-12deg); }
+.preco-cor { margin-top: 1.2rem; color: var(--cor-texto-suave); }
+.preco-cor strong { color: var(--cor-texto); }
+.preco-de { margin-top: 1.4rem; color: var(--cor-texto-suave); font-size: 1.1rem; }
+.preco-por { font-family: var(--fonte-titulo); font-style: italic; font-size: clamp(3.4rem, 8vw, 5.6rem); line-height: 1.05; letter-spacing: .01em; }
+.preco-por::after { content: ""; display: block; width: 96px; height: 7px; margin-top: .4rem; background: var(--cor-principal); transform: skewX(-22deg); }
+.preco-economia { margin: .8rem 0 1.6rem; font-weight: 700; }
+
+/* ---------- 18. FINAL E RODAPÉ ---------- */
+.final { position: relative; min-height: 80vh; display: flex; align-items: center; padding: 6rem 0; background: #08090b url("../assets/imagens/campanha/campanha-corredor-final.webp") right center / auto 100% no-repeat; overflow: hidden; }
+.final::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #08090b 36%, rgba(8,9,11,.4) 54%, transparent 72%); }
+.final::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--cor-principal); }
+.final-miolo { position: relative; }
+.final .titulo-gigante { max-width: 9ch; margin-bottom: 2rem; font-size: clamp(3rem, 8vw, 6rem); }
+.rodape { background: #050506; padding: 3.5rem 0 1.5rem; color: var(--cor-texto-suave); font-size: .9rem; }
+.rodape-grade { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem; }
+.rodape-texto { margin-top: 1rem; }
+.rodape-menu { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.rodape-menu a { text-decoration: none; }
+.rodape-menu a:hover { color: var(--cor-principal); }
+.rodape-base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 2rem; margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid #23242a; font-size: .8rem; }
+
+/* ---------- 19. EXTRAS ---------- */
+.voltar-topo { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 90; width: 48px; height: 48px; border: 0; cursor: pointer; font-size: 1.4rem; font-weight: 700; background: var(--cor-principal); color: var(--cor-botao-texto); }
+.voltar-topo:hover { transform: translateY(-3px); }
+.js .revelar { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.js .revelar.visivel { opacity: 1; transform: none; }
+
+/* ---------- 20. RESPONSIVO ---------- */
+@media (max-width: 1024px) {
+  .menu ul { gap: 1rem; }
+  .menu ul a { font-size: .8rem; }
+  .hero { min-height: auto; padding-top: calc(var(--altura-cabecalho) + 1rem); }
+  .hero-grade { grid-template-columns: 1fr; }
+  .palco-hero { margin: 0 -1rem; order: -1; }
+  .cores-layout, .sobre-grade, .preco-grade { grid-template-columns: 1fr; }
+  .tec-lista { grid-template-columns: repeat(2, 1fr); }
+  .beneficios-lista { grid-template-columns: repeat(3, 1fr); row-gap: 1.4rem; }
+  .insta-grade { grid-template-columns: 1fr; grid-template-areas: "texto" "fone" "botao"; }
+  .insta-botao { justify-self: start; }
+  .telefone-area { margin: 1.5rem 0; }
+}
+@media (max-width: 860px) {
+  .botao-menu { display: flex; }
+  .menu { position: fixed; top: var(--altura-cabecalho); left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 1.5rem; padding: 1.5rem; background: #0a0b0d; transform: translateY(-120%); visibility: hidden; transition: transform .35s, visibility .35s; }
+  .menu.aberto { transform: none; visibility: visible; }
+  .menu ul { flex-direction: column; gap: .4rem; width: 100%; }
+  .menu ul a { display: block; padding: .6rem 0; font-size: 1.1rem; }
+  .cabecalho { background: color-mix(in srgb, var(--cor-fundo) 94%, #000); }
+  .video-cabecalho { flex-direction: column; align-items: start; }
+}
+@media (max-width: 700px) {
+  :root { --corte: 6vw; }
+  .secao { padding-block: 4rem; }
+  .secao-clara { padding-block: calc(var(--corte) + 3.5rem); }
+  .secao-escura, .secao-video { padding-block: calc(var(--corte) + 3rem); }
+  .beneficios-lista { grid-template-columns: repeat(2, 1fr); }
+  .beneficios li:last-child { grid-column: 1 / -1; }
+  .tec-lista { grid-template-columns: 1fr; }
+  .tec-rotulo, .tec-linhas { display: none; }   /* no celular ficam só os pontos e a lista numerada */
+  .ponto { width: 24px; height: 24px; margin: -12px 0 0 -12px; font-size: .68rem; }
+  .performance-grade { grid-template-columns: 1fr; }
+  .cores-linha img { width: 84px; }
+  .materiais { grid-template-columns: 1fr; }
+  .galeria-seta { width: 40px; height: 40px; margin-top: -20px; }
+  .galeria-miniaturas button { width: 72px; }
+  .cinema-moldura { aspect-ratio: 16 / 10; }
+  .cinema-capa { inset: 0 0 48px 0; background: linear-gradient(90deg, rgba(0,0,0,.8), rgba(0,0,0,.35)); align-items: end; padding-bottom: 1.2rem; }
+  .cinema-capa .titulo-gigante { font-size: 2.6rem; margin-bottom: .6rem; }
+  .cinema-texto { display: none; }
+  .final { background-position: 70% center; }
+  .final::before { background: linear-gradient(90deg, #08090b 20%, rgba(8,9,11,.45)); }
+  .hero-botoes .botao { flex: 1 1 100%; text-align: center; }
+  .modalidades li { padding: 0 1rem; }
+}
+
+/* ---------- 21. MOVIMENTO REDUZIDO ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  .camada.entrando, .camada.saindo { transform: none; }
+  .js .revelar { opacity: 1; transform: none; }
+  .telefone { transform: none; }
+}
